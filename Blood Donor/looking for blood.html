@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looking for blood </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="cdnjs.cloudflare.com">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+    html, body {
+        height: 100%; 
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        display: flex; 
+        flex-direction: column; 
+        min-height: 100vh; 
+        font-family: 'Roboto', sans-serif; 
+        line-height: 1.5;
+    }
+    ::-webkit-scrollbar{
+            display: none;
+    }
+    .navbar {
+        background-color: #BE1010; 
+        color: white;
+        padding: 5px 90px;
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+    }
+    .navbar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .logo-link {
+        text-decoration: none;
+        width: 120px;
+        font-weight: bold;
+    }
+    .right-icons {
+        display: flex;
+        align-items: center;
+    }
+    .search-container input {
+        padding: 6px;
+        border: none;
+        border-radius: 4px;
+        background-color: #f1f1f1;
+        font-size: 17px;
+        margin-right: 60px;
+    }
+    .user-icon {
+        color: white;
+        font-size: 20px;
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: column; 
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        gap: 25px;
+    }
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 22px;
+        text-align: center;
+    }
+     a.active{
+        color: yellow;
+    }
+    @media screen and (min-width: 600px) {
+        .navbar {
+            flex-direction: row; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-header {
+            width: auto;
+        }
+        .nav-links {
+            flex-direction: row; 
+            width: auto;
+            margin-top: 0;
+            align-items: center;
+        }
+        .nav-links a {
+            padding: 0 16px; 
+            border-top: none;
+        }
+        .search-container input {
+            margin-top: 0;
+        }
+        .logo-link {
+            padding: 0;
+        }
+    }
+
+    /* main content */
+    .header-banner {
+        background-color: #f7f7f7;
+        background-image: url("blood\ bg3.jpg"); 
+        background-size: cover;
+        background-position: center right;
+        height: 480px; 
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        margin-top: 3px;
+    }
+    .content-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+        width: 100%;
+    }
+    .text-section {
+        position: absolute;
+        left: 120px; 
+    }
+    h1 {
+        color: #BE1010;
+        font-size: 35px;
+        line-height: 1.1;
+        margin-top: -80px;
+    }
+    .cta-button {
+        background-color: #BE1010; 
+        color: white;
+        padding: 10px 30px;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-block;
+        border-radius: 5px;
+        margin-top: 50px;
+        font-size: 1.1em;
+    }
+    main{
+        background-color: #faf2f2;
+    }
+    .info-text-container {
+        background-color: #faf2f2; 
+        padding: 40px 20px; 
+        text-align: center; 
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .info-text-container p {
+        color: #e31b23; 
+        font-family: sans-serif; 
+        font-size: 1.2rem; 
+        line-height: 1.6;
+        font-weight: 600;
+        margin: 0 auto;
+        max-width: 800px; 
+    }
+    .grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto; 
+        gap: 10px; 
+        width: 100%;
+        max-width: 1200px; 
+    }
+    .grid-item {
+        padding: 15px;
+        box-sizing: border-box;
+    }
+    .image-section {
+        grid-row: span 2; 
+    }
+    .image-section img {
+        width: 800px;
+        height: 490px;
+        object-fit: cover; 
+        display: block;
+    }
+    .image1 img {
+        width: 450px;
+        height: 450px;
+        object-fit: cover; 
+        display: block;
+        margin-top: -450px;
+        margin-left: 250px;
+    }
+    .info-grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto; 
+        gap: 20px; 
+        width: 430px;
+        height: 400px;
+        max-width: 800px;
+        margin-left: 30px;
+        margin-top: 40px;
+        font-family: sans-serif;
+        margin-bottom: 70px;
+    }
+    .info-card {
+        background-color: white; 
+        padding: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+    }
+    .info-card h2 {
+        font-size: 1rem;
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-weight: bold;
+        text-align: center;  
+    }
+    .info-card p {
+        font-size: .8rem;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+    .bottom-right {
+        background-color: #e31b23;
+        color: white;
+        width: 715px;
+        margin-top: -15px;
+        margin-left: -22px;
+        padding: 30px;
+        padding-bottom: 40px;
+    }
+    .bottom-right h2 {
+        margin-top: 0;
+        margin-left: 30px;
+    }
+    .bottom-right p{
+        font-size: 13px;
+        font-weight: 600;
+        margin-left: 30px;
+        line-height: 1.9;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .blood-type-info-container {
+        background-color: #faf2f2; 
+        padding: 30px 20px; 
+        margin-left: -800px;
+        text-align: center;
+        box-sizing: border-box;
+        font-family: sans-serif;  
+        padding-bottom: 70px;
+    }
+    .blood-type-info-container h2 {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+    .blood-type-info-container h3 {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: -8px;
+    }
+    .blood-type-info-container p {
+        font-size: 1.3rem;
+        margin-left: -50px;
+        margin-bottom: -25px;
+        margin-top: -8px;
+    }
+
+    
+
+    /* footer section */
+    .site-footer {
+        background-color: #BE1010; 
+        color: #ffffff;
+        padding: 40px 0px 20px 0; 
+    }
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 5px;
+    }
+    .footer-columns {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap; 
+    }
+    .footer-col {
+        flex-basis: calc(25% - 20px); 
+        min-width: 150px; 
+    }
+    .footer-col h3 {
+        color: #ffffff;
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 300; 
+        font-size: 20px;
+    }
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        font-weight: 300;
+        font-size: 20px;
+        opacity: 0.8;
+        margin-right: 20px;
+    }
+    .contact-item i {
+        margin-right: 10px;
+        font-size: 16px;
+        margin-top: 4px; 
+        margin-left: -50px;
+    }
+    .contact-item p {
+        margin: 0;
+    }
+    .footer-divider {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        margin: 30px 0;
+    }
+    .footer-bottom-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 20px;
+    }
+    .copyright {
+        margin: 0;
+        font-weight: 300;
+    }
+    .social-icons a {
+        color: white;
+        font-size: 18px;
+        margin-left: 30px;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+    }
+    .social-icons a:hover {
+        opacity: 1;
+    }
+    @media (max-width: 768px) {
+        .footer-columns {
+            flex-direction: column;
+        }
+        .footer-col {
+            margin-bottom: 20px;
+        }
+        .footer-bottom-row {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+        .social-icons {
+            margin-left: 0;
+        }
+    }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-header">
+            <img src="logo_bld-removebg-preview.png" class="logo-link">
+        </div>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a class="active" href="looking for blood.html">Looking For Blood</a>
+            <a href="looking for blood.html">Organ Donation</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <div class="right-icons">
+                <div class="search-container">
+                    <input type="text" placeholder="Search..." name="search">
+                </div>
+                <a href="usericon.html" class="user-icon"><i class="fa fa-user"></i></a>
+        </div>
+    </header>
+
+    <main>
+       <div class="header-banner">
+        <div class="content-wrapper">
+            <div class="text-section">
+                <h1>ALL<br>ABOUT<br>BLOOD</h1>
+                <a href="amieligible.html" class="cta-button">Am I Eligible?</a>
+            </div>
+        </div>
+       </div>
+        <div class="info-text-container">
+            <p>
+        The Need For Blood Is Constant, And Because There's No Substitute For Blood, New <br>Zealand Relies On The Generosity Of Everyday Heroes Like You To Make Sure<br> There's Enough Available For Those Who Need It.
+            </p>
+        </div>
+        <div class="grid-container">
+            <div class="grid-item image-section">
+            <img src="240_F_282277676_2niQsgyrtiRBzfysFtp8JolVTtLUDS06.jpg" alt="Blood donation process">
+        </div>
+    
+        <div class="info-grid-container">
+        <div class="info-card">
+            <h2>Red Blood Cells</h2>
+            <p>Red Blood Cells Carry <br>Oxygen Through The Body.</p>
+            <p>Red Blood Cells Must Be<br> Transfused Within 35 Days.</p>
+        </div>
+
+        <div class="info-card">
+            <h2>White Blood Cells</h2>
+            <p>White Blood Cells Help <br>Defend The Body From<br> Disease And Foreign Matter.</p>
+            <p>White Blood Cells Last 24 <br>Hours.</p>
+        </div>
+
+        <div class="info-card">
+            <h2>Platelets</h2>
+            <p>Platelets Have Unique <br>Blood Clotting Properties.</p>
+            <p>Platelets Must Be <br>Transfused Within 7 Days.</p>
+        </div>
+        <div class="info-card">
+            <h2>Plasma</h2>
+            <p>Plasma Makes Up Over Half<br> The Volume Of Blood And Is <br>Packed Full Of Proteins And <br>Antibodies.</p>
+            <p>Plasma Can Be Frozen For<br> Up To 2 Years Or Made Into <br>11 Lifesaving Products.</p>
+        </div>
+        </div>
+
+    <div class="grid-item info-section bottom-right">
+        <h2>Why Your Blood Group Is Important</h2>
+        <p>Did You Know We Have Two Main Blood Group Systems Which Help Decide<br> Who Gets Your Blood? The ABO System And The Rh(D) Type.</p>
+        <p>The Combination Of These Two Systems Give Us The Eight Commonly-<br>Known Blood Types: A+, A-, B+, B-, O+, O-, AB+, AB-.</p>
+        <p>Knowing The Right Blood Type To Give A Patient Can Prevent <br>Complications Following A Blood Transfusion For Doctors And Surgeons.</p>
+        <p>Do You Konw What Blood Type You Are? Check Out The Givers/Receivers<br> Chart To See Who You're Compatible With. </p>
+    </div>
+     <div class="image1">
+        <img src="Giver-Receiver-Chart__ScaleMaxWidthWzcwMF0-removebg-preview.png" alt="Donor">
+    </div>
+   <div class="page-center-wrapper">
+    <div class="blood-type-info-container">
+        <h2>What's my type?</h2>
+        <p>
+        Your blood type is inherited from your biological parents, similar to how your hair and eye colour are<br>
+        determined. It all comes down to genetics!
+        </p>
+
+        <h3>ABO Blood Group System</h3>
+        <p>
+        A and B genes, within the ABO system, are co-dominant, meaning that they will be expressed wherever the <br>gene is
+        present. However, the O gene will only be expressed in the absence of an A or B gene.
+        </p>
+
+        <h3>Rh(D) Blood Group System</h3>
+        <p>
+        The Rh(D) gene is also dominant and will be expressed if inherited from either parent. If you do not carry the<br>
+        Rh(D) gene you will be Rh(D) negative.
+        </p>
+    </div>
+    </div>
+</main>
+
+
+
+
+     <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Looking for Blood</a></li>
+                        <li><a href="#">Blood Availability</a></li>
+                        <li><a href="#">Blood Bank Directory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Want to Donate Blood</a></li>
+                        <li><a href="#">Blood Donation Camps</a></li>
+                        <li><a href="#">Donor Login</a></li>
+                        <li><a href="#">About Blood Donation</a></li>
+                        <li><a href="#">Register VBD Camp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Other Links</h3>
+                    <ul>
+                        <li><a href="#">Blood Bank Login</a></li>
+                        <li><a href="#">Add your Blood Bank</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <i class="material-icons" style="font-size:24px">place</i>
+                        <p>8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                    </div>
+                    <div class="contact-item">
+                        <i style="font-size:24px" class="fa">&#xf095;</i>
+                        <p>+91-869-011-0011</p>
+                    </div>
+                    <div class="contact-item">
+                        <i style="font-size:24px" class="fa">&#xf0e0;</i>
+                        <p>bookingorgans@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+             <hr class="footer-divider">
+            <div class="footer-bottom-row">
+                <p class="copyright">
+                    ©2008-2025 Organs booking service. All Rights Reserved.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i style="font-size:32px" class="fa">&#xf16d;</i></a>
+                    <a href="#"><i style="font-size:32px"  class="fa">&#xf099;</i></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" style="color:white;" class="bi bi-twitter-x" viewBox="0 0 16 16">
+                    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+                    </svg></a>
+                    <a href="#"><i style="font-size:32px" class="fa">&#xf082;</i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="cdnjs.cloudflare.com">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+
+    <style>
+
+    html, body {
+        height: 100%; 
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        display: flex; 
+        flex-direction: column; 
+        min-height: 100vh; 
+        font-family: 'Roboto', sans-serif; 
+        line-height: 1.5;
+    }
+    ::-webkit-scrollbar{
+            display: none;
+    }
+    .navbar {
+        background-color: #BE1010; 
+        color: white;
+        padding: 5px 90px;
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+    }
+    .navbar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .logo-link {
+        text-decoration: none;
+        width: 120px;
+        font-weight: bold;
+    }
+    .right-icons {
+        display: flex;
+        align-items: center;
+    }
+    .search-container input {
+        padding: 6px;
+        border: none;
+        border-radius: 4px;
+        background-color: #f1f1f1;
+        font-size: 17px;
+        margin-right: 60px;
+    }
+    .user-icon {
+        color: white;
+        font-size: 20px;
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: column; 
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        gap: 25px;
+    }
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 22px;
+        text-align: center;
+    }
+     a.active{
+        color: yellow;
+    }
+    @media screen and (min-width: 600px) {
+        .navbar {
+            flex-direction: row; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-header {
+            width: auto;
+        }
+        .nav-links {
+            flex-direction: row;
+            width: auto;
+            margin-top: 0;
+            align-items: center;
+        }
+        .nav-links a {
+            padding: 0 16px; 
+            border-top: none;
+        }
+        .search-container input {
+            margin-top: 0;
+        }
+        .logo-link {
+            padding: 0;
+        }
+    }
+
+    /* main content */
+
+    main{
+        background-image: url(istockphoto-1479300982-2048x2048.jpg);
+        background-size: contain;
+    }
+    .section-container {
+        padding: 20px 0;
+        color: white;
+    }
+    .content-wrapper {
+        max-width: 700px;
+        margin-left: 50px;
+    }
+    h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #555;
+        padding-bottom: 20px;
+    }
+    .section-why-donate {
+        background-color: rgb(43, 63, 73); 
+        opacity: 0.9;
+    }
+    .section-benefits {
+        background-color:rgb(42, 72, 42);
+        opacity: 0.9;
+    }
+    .empty{
+        background-color: rgb(66, 85, 102);
+        opacity: 0.9;
+        height: 70px;
+    }
+    .empty2{
+        background-color: rgb(65, 71, 65);
+        opacity: 0.9;
+        height: 50px;
+        margin-bottom: -20px;
+    }
+    .section-before-donate {
+        background-color: #410a0a;
+    }
+    .inner-box {
+        background-color: rgba(92, 91, 91, 0.616); 
+        padding: 30px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border: 1px solid white;
+        width: 1200px;
+        margin-top: 40px;
+    }
+    p, ul {
+        margin: 0 0 10px 0;
+        font-size: 1rem;
+    }
+    ul {
+        list-style-type: none; 
+        padding-left: 0;
+    }
+    li {
+        margin-bottom: 5px;
+        position: relative;
+        padding-left: 15px; 
+    }
+    li::before {
+        content: '#';
+        position: absolute;
+        left: 0;
+        color: inherit;
+    }
+    .button-group {
+        display: flex;
+        gap: 60px;
+    }
+    .btn {
+        background-color: #BE1010; 
+        color: white;
+        border: none;
+        padding: 11px 40px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 3px;
+        margin-bottom: 40px;
+        margin-left: 30px;
+        margin-top: 20px;
+        text-align: center;
+        text-decoration: none;
+    }
+    .material-icons{
+        margin-right: 20px;
+        font-size: 24px;
+    }
+    span{
+        margin-right: 20px;
+    }
+
+
+
+ /* footer section */
+    .site-footer {
+        background-color: #BE1010; 
+        color: #ffffff;
+        padding: 40px 0px 20px 0; 
+    }
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 5px;
+    }
+    .footer-columns {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap; 
+    }
+    .footer-col {
+        flex-basis: calc(25% - 20px); 
+        min-width: 150px; 
+    }
+    .footer-col h3 {
+        color: #ffffff;
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 300; 
+        font-size: 20px;
+    }
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        font-weight: 300;
+        font-size: 20px;
+        opacity: 0.8;
+        margin-right: 20px;
+    }
+    .contact-item i {
+        margin-right: 10px;
+        font-size: 16px;
+        margin-top: 4px; 
+        margin-left: -50px;
+    }
+    .contact-item p {
+        margin: 0;
+    }
+    .footer-divider {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        margin: 30px 0;
+    }
+    .footer-bottom-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 20px;
+    }
+    .copyright {
+        margin: 0;
+        font-weight: 300;
+    }
+    .social-icons a {
+        color: white;
+        font-size: 18px;
+        margin-left: 30px;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+    }
+    .social-icons a:hover {
+        opacity: 1;
+    }
+    @media (max-width: 768px) {
+        .footer-columns {
+            flex-direction: column;
+        }
+        .footer-col {
+            margin-bottom: 20px;
+        }
+        .footer-bottom-row {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+        .social-icons {
+            margin-left: 0;
+        }
+    }
+
+
+    </style>
+</head>
+<body>
+
+     <header class="navbar">
+        <div class="navbar-header">
+            <img src="logo_bld-removebg-preview.png" class="logo-link">
+        </div>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a class="active" href="about.html">About Us</a>
+            <a href="looking for blood.html">Looking For Blood</a>
+            <a href="looking for blood.html">Organ Donation</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <div class="right-icons">
+                <div class="search-container">
+                    <input type="text" placeholder="Search..." name="search">
+                </div>
+                <a href="usericon.html" class="user-icon"><i class="fa fa-user"></i></a>
+        </div>
+    </header>
+
+    
+    <main>
+    <section class="section-container section-why-donate">
+        <div class="content-wrapper">
+            <h2>Why Donate Blood</h2>
+            
+            <div class="inner-box">
+                <p># The Most Precious Gift That One Can Give To Another Person Is The Gift Of Life I.e Blood. It Is The Essence Of Life.</p>
+                <p># Your Blood Saves More Than One Life When It Is Separated Into Its Components (Red Blood Cells, Plasma Etc).</p>
+                <p># Blood Is Needed Regularly For Patients With Diseases Such As Thalassemia And Hemophilia, And Also For The Treatment Of Injuries After An Accident, Major Surgeries, Anemia, Etc.</p>
+                <p># Improve Your Health</p>
+            </div>
+
+            <div class="button-group">
+                <button class="btn">
+                <span style='font-size:24px;'>&#127778;</span>
+                    Donate Now</button>
+                <a href="becomeadonor.html" class="btn"><i class="material-icons">&#xe7fe;</i>Register Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container section-benefits">
+        <div class="content-wrapper">
+            <h2>Benefits Of Donating Blood</h2>
+            
+            <div class="inner-box">
+                <p>Less Likely To Suffer Diseases</p>
+                <ul>
+                    <li>Did You Know That People Who Donate Blood Are 88% Less Likely To Suffer A Heart Attack And 33% Less Likely To Acquire Any Type Of Cardiovascular Disease.</li>
+                    <li>When You Donate Blood It Removes 225 To 250 Milligrams Of Iron From Your Body, Hence Reducing The Risk Of Heart Disease.</li>
+                    <li>Blood Center Performs Numerous Texts On The Donated Blood. Therefore Regular Blood Donation Helps In Shielding You From Serious Diseases.</li>
+                </ul>
+            </div>
+
+            <div class="button-group">
+                <button class="btn"><span style='font-size:24px;'>&#127778;</span>Donate Now</button>
+                <a href="becomeadonor.html" class="btn"><i class="material-icons">&#xe7fe;</i>Register Now</a>
+            </div>
+        </div>
+    </section>
+    <section>
+        <div class="empty">
+        </div>
+    </section>
+    <section class="section-container section-before-donate">
+        <div class="content-wrapper">
+            <h2>Before You Donate</h2>
+            
+            <div class="inner-box">
+                <p># Donating Blood Is A Safe, Simple, And Rewarding Experience That Usually Takes 30 Minutes.</p>
+                <p># To Donate Blood, Find A Blood Bank Near You Using eRaktKosh Nearby Blood Bank Search.</p>
+                <p># Requirement Before Blood Donation Is That Your Weight Should Be Atleast 45 Kgs, Be At Least 18 Years Old And Be Healthy In General.</p>
+                <p># If You Have Any Particular Health Concerns Then Inform The Blood Bank At The Time Of Blood Donation.</p>
+            </div>
+
+            <div class="button-group">
+                <button class="btn"><span style='font-size:24px;'>&#127778;</span>Donate Now</button>
+                <a href="becomeadonor.html" class="btn"><i class="material-icons">&#xe7fe;</i>Register Now</a>
+            </div>
+        </div>
+        <section>
+        <div class="empty2">
+        </div>
+    </section>
+    </section>
+    </main>
+
+     <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Looking for Blood</a></li>
+                        <li><a href="#">Blood Availability</a></li>
+                        <li><a href="#">Blood Bank Directory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Want to Donate Blood</a></li>
+                        <li><a href="#">Blood Donation Camps</a></li>
+                        <li><a href="#">Donor Login</a></li>
+                        <li><a href="#">About Blood Donation</a></li>
+                        <li><a href="#">Register VBD Camp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Other Links</h3>
+                    <ul>
+                        <li><a href="#">Blood Bank Login</a></li>
+                        <li><a href="#">Add your Blood Bank</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <i class="material-icons" style="font-size:24px">place</i>
+                        <p>8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                    </div>
+                    <div class="contact-item">
+                        <i style="font-size:24px" class="fa">&#xf095;</i>
+                        <p>+91-869-011-0011</p>
+                    </div>
+                    <div class="contact-item">
+                        <i style="font-size:24px" class="fa">&#xf0e0;</i>
+                        <p>bookingorgans@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+             <hr class="footer-divider">
+            <div class="footer-bottom-row">
+                <p class="copyright">
+                    ©2008-2025 Organs booking service. All Rights Reserved.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i style="font-size:32px" class="fa">&#xf16d;</i></a>
+                    <a href="#"><i style="font-size:32px"  class="fa">&#xf099;</i></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" style="color:white;" class="bi bi-twitter-x" viewBox="0 0 16 16">
+                    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+                    </svg></a>
+                    <a href="#"><i style="font-size:32px" class="fa">&#xf082;</i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+

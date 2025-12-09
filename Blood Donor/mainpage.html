@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="cdnjs.cloudflare.com">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+
+    html, body {
+        height: 100%; 
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        display: flex; 
+        flex-direction: column; 
+        min-height: 100vh; 
+        font-family: 'Roboto', sans-serif; 
+        line-height: 1.5;
+    }
+    ::-webkit-scrollbar{
+            display: none;
+    }
+    .navbar {
+        background-color: #BE1010; 
+        color: white;
+        padding: 5px 90px;
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+    }
+    .navbar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .logo-link {
+        text-decoration: none;
+        width: 120px;
+        font-weight: bold;
+    }
+    .right-icons {
+        display: flex;
+        align-items: center;
+    }
+    .search-container input {
+        padding: 6px;
+        border: none;
+        border-radius: 4px;
+        background-color: #f1f1f1;
+        font-size: 17px;
+        margin-right: 60px;
+    }
+    .user-icon {
+        color: white;
+        font-size: 20px;
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: column; 
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        gap: 25px;
+    }
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 22px;
+        text-align: center;
+    }
+    
+    @media screen and (min-width: 600px) {
+        .navbar {
+            flex-direction: row; 
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-header {
+            width: auto;
+        }
+        .nav-links {
+            flex-direction: row; 
+            width: auto;
+            margin-top: 0;
+            align-items: center;
+        }
+        .nav-links a {
+            padding: 0 16px; 
+            border-top: none;
+        }
+        .search-container input {
+            margin-top: 0;
+        }
+        .logo-link {
+            padding: 0;
+        }
+    }
+
+    /* main content */
+
+    .form-container {
+        background-color: #f6f4f4;
+        border-radius: 8px;
+        border: 1px solid #c0bcbc;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 1200px;
+        overflow: hidden;
+        margin-left: 140px;
+        margin-bottom: 30px;
+        margin-top: 50px;
+    }
+    .form-header {
+        background-color: #d9232c; 
+        color: #ffffff;
+        padding: 15px 20px;
+        font-size: 36px;
+        font-weight: 600;
+        text-align: center;
+    }
+    .donor-form {
+        padding: 70px;
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        gap: 30px 80px; 
+    }
+    .form-row {
+        display: flex;
+        flex-direction: column;
+    }
+    .form-row label {
+        font-size: 24px;
+        color: black;
+        margin-bottom: 5px;
+    }
+    .form-row input {
+        width: 30vw;
+        padding: 8px;
+        border: 2px solid #9c9696;
+        border-radius: 6px;
+        box-sizing: border-box; 
+        font-size: 24px;
+    }
+    .captcha-container {
+        grid-column: 1 / span 2; 
+        text-align: center;
+        margin-top: 15px;
+    }
+    .captcha-text {
+        font-family: monospace; 
+        color: #BE1010;
+        margin: 0 0 0px 0;
+        letter-spacing: 2px;
+        font-size: 30px;
+        font-weight: bold;
+    }
+    .captcha-container input {
+        width: 200px;
+        padding: 16px;
+        border: 2px solid #979595;
+        font-size: 24px;
+    }
+    .form-submit {
+        grid-column: 1 / span 2;
+        text-align: center;
+        margin-top: 20px;
+    }
+    button[type="submit"] {
+        background-color: #d9232c;
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 24px;
+        font-weight: 700;
+        transition: background-color 0.3s;
+    }
+    .sr-only {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        border: 0;
+    }
+    @media (max-width: 600px) {
+        .donor-form {
+            grid-template-columns: 1fr; 
+        }
+        .captcha-container, .form-submit {
+            grid-column: 1 / span 1; 
+        }
+        .form-container {
+            margin: 10px;
+        }
+    }
+    
+
+
+    /* footer section */
+    .site-footer {
+        background-color: #BE1010; 
+        color: #ffffff;
+        padding: 40px 0px 20px 0; 
+    }
+    .footer-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 5px;
+    }
+    .footer-columns {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap; 
+    }
+    .footer-col {
+        flex-basis: calc(25% - 20px); 
+        min-width: 150px; 
+    }
+    .footer-col h3 {
+        color: #ffffff;
+        font-size: 30px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .footer-col ul li {
+        margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 300; 
+        font-size: 20px;
+    }
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 15px;
+        font-weight: 300;
+        font-size: 20px;
+        opacity: 0.8;
+        margin-right: 20px;
+    }
+    .contact-item i {
+        margin-right: 10px;
+        font-size: 16px;
+        margin-top: 4px; 
+        margin-left: -50px;
+    }
+    .contact-item p {
+        margin: 0;
+    }
+    .footer-divider {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        margin: 30px 0;
+    }
+    .footer-bottom-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 20px;
+    }
+    .copyright {
+        margin: 0;
+        font-weight: 300;
+    }
+    .social-icons a {
+        color: white;
+        font-size: 18px;
+        margin-left: 30px;
+        opacity: 0.8;
+        transition: opacity 0.3s;
+    }
+    .social-icons a:hover {
+        opacity: 1;
+    }
+    @media (max-width: 768px) {
+        .footer-columns {
+            flex-direction: column;
+        }
+        .footer-col {
+            margin-bottom: 20px;
+        }
+        .footer-bottom-row {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+        .social-icons {
+            margin-left: 0;
+        }
+    }
+
+
+
+    </style>
+</head>
+<body>
+    
+    <header class="navbar">
+        <div class="navbar-header">
+            <img src="logo_bld-removebg-preview.png" class="logo-link">
+        </div>
+
+        <nav class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="looking for blood.html">Looking For Blood</a>
+            <a href="looking for blood.html">Organ Donation</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <div class="right-icons">
+                <div class="search-container">
+                    <input type="text" placeholder="Search..." name="search">
+                </div>
+                <a href="usericon.html" class="user-icon"><i class="fa fa-user"></i></a>
+        </div>
+    </header>
+
+<main>
+    <div class="form-container">
+        <div class="form-header">
+            Donor Signup
+        </div>
+        <form action="#" method="POST" class="donor-form">
+            
+            <div class="form-row">
+                <label for="name">Name*:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-row">
+                <label for="age">Age*:</label>
+                <input type="number" id="age" name="age" required min="18" max="100">
+            </div>
+            <div class="form-row">
+                <label for="gender">Gender*:</label>
+                <input type="text" id="gender" name="gender" required>
+            </div>
+            <div class="form-row">
+                <label for="father-name">Father Name*:</label>
+                <input type="text" id="father-name" name="father-name" required>
+            </div>
+            <div class="form-row">
+                <label for="mobile">Mobile*:</label>
+                <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{10}">
+            </div>
+            <div class="form-row">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div class="form-row">
+                <label for="state">State:</label>
+                <input type="text" id="state" name="state">
+            </div>
+            <div class="form-row">
+                <label for="district">District*:</label>
+                <input type="text" id="district" name="district" required>
+            </div>
+            <div class="form-row">
+                <label for="address">Address*:</label>
+                <input type="text" id="address" name="address" required>
+            </div>
+            <div class="form-row">
+                <label for="pin-code">Pin-Code*:</label>
+                <input type="text" id="pin-code" name="pin-code" required pattern="[0-9]{6}">
+            </div>
+            <div class="captcha-container">
+                <p class="captcha-text">AsWQr6g</p>
+                <label for="captcha" class="sr-only">Enter Captcha</label>
+                <input type="text" id="captcha" name="captcha" placeholder="captcha" required>
+            </div>
+             <div class="form-submit">
+                <button type="submit">Sign Up</button>
+            </div>
+        </form>
+    </div>
+</main>
+    
+    
+
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Looking for Blood</a></li>
+                        <li><a href="#">Blood Availability</a></li>
+                        <li><a href="#">Blood Bank Directory</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Want to Donate Blood</a></li>
+                        <li><a href="#">Blood Donation Camps</a></li>
+                        <li><a href="#">Donor Login</a></li>
+                        <li><a href="#">About Blood Donation</a></li>
+                        <li><a href="#">Register VBD Camp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Other Links</h3>
+                    <ul>
+                        <li><a href="#">Blood Bank Login</a></li>
+                        <li><a href="#">Add your Blood Bank</a></li>
+                    </ul>
+                </div>
+                 <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <i class="material-icons" style="font-size:24px">place</i>
+                        <p>8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+                    </div>
+                    <div class="contact-item">
+                        <i style="font-size:24px" class="fa">&#xf095;</i>
+                        <p>+91-869-011-0011</p>
+                    </div>
+                    <div class="contact-item">
+                        <i style="font-size:24px" class="fa">&#xf0e0;</i>
+                        <p>bookingorgans@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+             <hr class="footer-divider">
+            <div class="footer-bottom-row">
+                <p class="copyright">
+                    ©2008-2025 Organs booking service. All Rights Reserved.
+                </p>
+                <div class="social-icons">
+                    <a href="#"><i style="font-size:32px" class="fa">&#xf16d;</i></a>
+                    <a href="#"><i style="font-size:32px"  class="fa">&#xf099;</i></a>
+                    <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" style="color:white;" class="bi bi-twitter-x" viewBox="0 0 16 16">
+                    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+                    </svg></a>
+                    <a href="#"><i style="font-size:32px" class="fa">&#xf082;</i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
